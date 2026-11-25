@@ -1,0 +1,29 @@
+:root {
+  --ink: #1d2733; --muted: #5d6b7a; --line: #b9c3cf; --paper: #f5f7fa;
+  --head: #dce6f1; --title: #fde9d9; --total: #e9edf2; --accent: #1f4e79; --err: #b3261e;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.4 'IBM Plex Sans', system-ui, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { margin: 0 0 12px; font-size: 22px; font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.controls label { display: flex; gap: 6px; align-items: center; color: var(--muted); }
+input[type=text], input:not([type]), input[type=date] { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); }
+.file input { display: none; }
+.file, button { font: inherit; padding: 7px 14px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; }
+button:not(:disabled):hover, .file:hover { background: #163a5a; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+:focus-visible { outline: 2px solid #e08a1e; outline-offset: 2px; }
+.note { color: var(--muted); margin: 10px 0 0; } .error { color: var(--err); margin: 10px 0 0; }
+.empty { margin-top: 32px; color: var(--muted); max-width: 60ch; }
+.sheet { margin-top: 24px; background: #fff; padding: 20px; border: 1px solid var(--line); overflow-x: auto; }
+.title { margin: 0 0 16px; padding: 8px; text-align: center; font-size: 16px; font-weight: 600; background: var(--title); border: 1px solid var(--ink); }
+table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13px; }
+caption { background: var(--head); border: 1px solid var(--line); padding: 4px; font-weight: 600; }
+th, td { border: 1px solid var(--line); padding: 3px 8px; text-align: left; white-space: nowrap; }
+th { background: var(--head); font-weight: 600; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { background: var(--total); font-weight: 600; }
+tr.gap td { border-top: 2px solid var(--ink); }
+@media print { .no-print { display: none; } body { background: #fff; } .sheet { border: 0; padding: 0; } main { padding: 0; } }
