@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import * as XLSX from 'xlsx'
-import { buildReport, dedupe, missingColumns, normalize, pct, toSheetRows } from './report.js'
+import { buildReport, dedupe, missingColumns, normalize, pct } from './report.js'
+import { downloadExcel } from './excel.js'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th')
@@ -48,13 +49,7 @@ export default function App() {
     }
   }
 
-  function download() {
-    const ws = XLSX.utils.aoa_to_sheet(toSheetRows(report, title))
-    ws['!cols'] = [{ wch: 22 }, { wch: 44 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 12 }]
-    const wb = XLSX.utils.book_new()
-    XLSX.utils.book_append_sheet(wb, ws, 'Daily Report')
-    XLSX.writeFile(wb, `Daily_Trip_Report_${date || 'report'}.xlsx`)
-  }
+  const download = () => downloadExcel(report, title, `Daily_Trip_Report_${date || 'report'}.xlsx`)
 
   return (
     <main>
